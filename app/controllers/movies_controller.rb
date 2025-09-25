@@ -3,7 +3,17 @@ class MoviesController < ApplicationController
 
   # GET /movies or /movies.json
   def index
-    @movies = Movie.all
+    sort = params[:sort] || session[:sort]
+    direction = params[:direction] || session[:direction] || 'asc'
+    allowed_sorts = %w[title rating release_date]
+    allowed_directions = %w[asc desc]
+    if allowed_sorts.include?(sort)
+      session[:sort] = sort
+      session[:direction] = allowed_directions.include?(direction) ? direction : 'asc'
+      @movies = Movie.order("#{sort} #{session[:direction]}")
+    else
+      @movies = Movie.all
+    end
   end
 
   # GET /movies/1 or /movies/1.json

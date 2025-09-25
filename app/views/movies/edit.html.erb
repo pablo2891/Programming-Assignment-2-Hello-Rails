@@ -1,12 +1,10 @@
 <% content_for :title, "Editing movie" %>
 
-<h1>Editing movie</h1>
-
-<%= render "form", movie: @movie %>
-
-<br>
-
-<div>
-  <%= link_to "Show this movie", @movie %> |
-  <%= link_to "Back to movies", movies_path %>
+<div class="container">
+  <h1>Editing Movie</h1>
+  <%= render "form", movie: @movie %>
+  <div style="margin-top:1.5rem;">
+    <%= link_to "Show this movie", @movie, class: 'btn' %> |
+    <%= link_to "Back to movies", movies_path, class: 'btn' %>
+  </div>
 </div>
